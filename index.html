@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>AAQuoteFinder</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-slate-900 text-white">
+
+<!-- HERO SECTION -->
+<section id="formSection" class="py-20 px-6 text-center">
+  <h1 class="text-5xl font-bold mb-6">
+    Compare Auto Insurance Quotes in Minutes
+  </h1>
+
+  <p class="text-xl text-slate-300 mb-10 max-w-2xl mx-auto">
+    Enter your details to get matched with top insurance providers.
+  </p>
+
+  <!-- FORM -->
+  <div class="max-w-md mx-auto bg-slate-800 p-8 rounded-xl shadow-lg">
+
+    <input id="fullName" type="text" placeholder="Full Name"
+      class="w-full p-3 mb-4 rounded text-black" />
+
+    <input id="zipCode" type="text" placeholder="ZIP Code"
+      class="w-full p-3 mb-4 rounded text-black" />
+
+    <button onclick="submitForm()"
+      class="w-full bg-orange-500 hover:bg-orange-600 text-white py-3 rounded font-bold">
+      Get My Free Quote →
+    </button>
+
+    <p id="error" class="text-red-400 mt-3 hidden">
+      Please enter valid details
+    </p>
+
+  </div>
+</section>
+
+<!-- THANK YOU SECTION -->
+<section id="thankYou" class="hidden text-center py-32 px-6">
+  <h1 class="text-4xl font-bold text-green-400 mb-4">
+    🎉 You're One Step Closer!
+  </h1>
+
+  <p class="text-xl text-slate-300 mb-6">
+    Your request has been received. Our team will contact you soon with the best insurance quotes.
+  </p>
+
+  <p class="text-slate-400">
+    Thank you for choosing AAQuoteFinder.
+  </p>
+</section>
+
+<script>
+function submitForm() {
+  const name = document.getElementById("fullName").value.trim();
+  const zip = document.getElementById("zipCode").value.trim();
+  const error = document.getElementById("error");
+
+  // simple validation
+  if (name === "" || zip.length < 4) {
+    error.classList.remove("hidden");
+    return;
+  }
+
+  error.classList.add("hidden");
+
+  // hide form
+  document.getElementById("formSection").classList.add("hidden");
+
+  // show thank you
+  document.getElementById("thankYou").classList.remove("hidden");
+
+  // (optional) save data locally for now
+  console.log("Lead captured:", { name, zip });
+}
+</script>
+
+</body>
+</html>
